@@ -1,0 +1,451 @@
+/*
+ * Pixel UI. --p is one "art pixel" in CSS px and is kept in step with the
+ * canvas scale (set from App), so DOM borders match the canvas art.
+ * Borders use stacked box-shadows to get notched pixel corners.
+ */
+:root {
+  --p: 3px;
+  --bg: #1b1724;
+  --panel: #2c2538;
+  --panel-2: #3a3149;
+  --ink: #140f1c;
+  --text: #f2e8d5;
+  --muted: #9a8fb0;
+  --accent: #ff6b3d;
+  --accent-dark: #b8401f;
+  --xp: #ffd23d;
+  --good: #6bd26b;
+  --good-dark: #3a8f3a;
+  --danger: #d64545;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Silkscreen', monospace;
+  font-size: 16px;
+  line-height: 1.25;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.pixel-canvas {
+  display: block;
+  margin: 0 auto;
+  image-rendering: pixelated;
+}
+
+.stage-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--ink);
+  padding-bottom: var(--p);
+}
+
+main {
+  flex: 1;
+  padding: calc(var(--p) * 4) calc(var(--p) * 4) calc(var(--p) * 30);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--p) * 5);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-weight: 700;
+}
+h1 {
+  font-size: 24px;
+}
+h2 {
+  font-size: 16px;
+}
+h3 {
+  font-size: 16px;
+}
+
+.muted {
+  color: var(--muted);
+}
+.xp {
+  color: var(--xp);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--p) * 3);
+}
+.spread {
+  justify-content: space-between;
+}
+.wrap {
+  flex-wrap: wrap;
+}
+.grow {
+  flex: 1;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--p) * 3);
+}
+
+/* --- panels --- */
+.panel {
+  background: var(--panel);
+  padding: calc(var(--p) * 4);
+  margin: var(--p);
+  box-shadow:
+    0 calc(var(--p) * -1) 0 0 var(--ink),
+    0 var(--p) 0 0 var(--ink),
+    calc(var(--p) * -1) 0 0 0 var(--ink),
+    var(--p) 0 0 0 var(--ink),
+    inset 0 var(--p) 0 0 var(--panel-2),
+    inset 0 calc(var(--p) * -1) 0 0 #221c2c;
+}
+
+/* --- buttons --- */
+button {
+  font: inherit;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 0;
+  padding: calc(var(--p) * 2) calc(var(--p) * 4) calc(var(--p) * 3);
+  margin: var(--p);
+  cursor: pointer;
+  position: relative;
+  box-shadow:
+    0 calc(var(--p) * -1) 0 0 var(--ink),
+    0 var(--p) 0 0 var(--ink),
+    calc(var(--p) * -1) 0 0 0 var(--ink),
+    var(--p) 0 0 0 var(--ink),
+    inset 0 calc(var(--p) * -1) 0 0 rgba(0, 0, 0, 0.35),
+    inset 0 var(--p) 0 0 rgba(255, 255, 255, 0.12);
+  touch-action: manipulation;
+  user-select: none;
+}
+button:active:not(:disabled) {
+  transform: translateY(var(--p));
+  box-shadow:
+    0 calc(var(--p) * -1) 0 0 var(--ink),
+    0 var(--p) 0 0 var(--ink),
+    calc(var(--p) * -1) 0 0 0 var(--ink),
+    var(--p) 0 0 0 var(--ink),
+    inset 0 var(--p) 0 0 rgba(0, 0, 0, 0.35);
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+button.primary {
+  background: var(--accent);
+  color: var(--ink);
+  font-weight: 700;
+}
+button.good {
+  background: var(--good);
+  color: var(--ink);
+}
+button.danger {
+  background: var(--danger);
+}
+button.ghost {
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+  padding: calc(var(--p) * 2);
+}
+button.big {
+  font-size: 20px;
+  padding: calc(var(--p) * 4) calc(var(--p) * 6) calc(var(--p) * 5);
+}
+button.icon {
+  width: calc(var(--p) * 13);
+  height: calc(var(--p) * 13);
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* --- inputs --- */
+input,
+select {
+  font: inherit;
+  color: var(--text);
+  background: var(--ink);
+  border: 0;
+  margin: var(--p);
+  padding: calc(var(--p) * 2) calc(var(--p) * 2);
+  box-shadow:
+    0 calc(var(--p) * -1) 0 0 #4a405c,
+    0 var(--p) 0 0 #4a405c,
+    calc(var(--p) * -1) 0 0 0 #4a405c,
+    var(--p) 0 0 0 #4a405c;
+  outline: none;
+  border-radius: 0;
+  min-width: 0;
+}
+input:focus,
+select:focus {
+  box-shadow:
+    0 calc(var(--p) * -1) 0 0 var(--xp),
+    0 var(--p) 0 0 var(--xp),
+    calc(var(--p) * -1) 0 0 0 var(--xp),
+    var(--p) 0 0 0 var(--xp);
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+  text-align: center;
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+select {
+  appearance: none;
+  padding-right: calc(var(--p) * 6);
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(-45deg, transparent 50%, var(--muted) 50%);
+  background-size: 6px 6px;
+  background-position:
+    calc(100% - 12px) 55%,
+    calc(100% - 6px) 55%;
+  background-repeat: no-repeat;
+}
+
+/* --- bars --- */
+.bar {
+  height: calc(var(--p) * 3);
+  background: var(--ink);
+  margin: var(--p) 0;
+  position: relative;
+  box-shadow:
+    0 calc(var(--p) * -1) 0 0 var(--ink),
+    0 var(--p) 0 0 var(--ink);
+}
+.bar > i {
+  display: block;
+  height: 100%;
+  background: var(--xp);
+  box-shadow: inset 0 calc(var(--p) * -1) 0 0 #b8901a;
+}
+
+/* --- set rows --- */
+.set-row {
+  display: grid;
+  grid-template-columns: calc(var(--p) * 7) 1fr 1fr auto;
+  align-items: center;
+  gap: var(--p);
+}
+.set-head {
+  font-size: 12px;
+  color: var(--muted);
+}
+.stepper {
+  display: flex;
+  align-items: center;
+}
+.stepper button {
+  width: calc(var(--p) * 9);
+  height: calc(var(--p) * 12);
+  padding: 0;
+  margin: var(--p);
+  font-size: 18px;
+}
+.stepper input {
+  width: 100%;
+  height: calc(var(--p) * 12);
+  padding: 0;
+}
+
+.tag {
+  font-size: 12px;
+  padding: 0 calc(var(--p) * 2);
+  background: var(--ink);
+  color: var(--muted);
+}
+.tag.primary {
+  color: var(--accent);
+}
+.tag.secondary {
+  color: var(--xp);
+}
+
+.card {
+  cursor: pointer;
+}
+
+
+/* --- rotation chips --- */
+.chip {
+  padding: var(--p) calc(var(--p) * 3);
+  background: var(--panel-2);
+  font-size: 12px;
+}
+.chip.next {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* --- nav --- */
+nav.tabs {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  background: var(--ink);
+  padding: var(--p) var(--p) calc(var(--p) * 2 + env(safe-area-inset-bottom));
+  z-index: 10;
+}
+nav.tabs button {
+  flex: 1;
+  font-size: 14px;
+}
+nav.tabs button.on {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.muscle-row {
+  display: grid;
+  grid-template-columns: 1fr calc(var(--p) * 20) 1.2fr;
+  white-space: nowrap;
+  align-items: center;
+  gap: calc(var(--p) * 3);
+  font-size: 12px;
+}
+
+.focused {
+  box-shadow:
+    0 calc(var(--p) * -1) 0 0 var(--xp),
+    0 var(--p) 0 0 var(--xp),
+    calc(var(--p) * -1) 0 0 0 var(--xp),
+    var(--p) 0 0 0 var(--xp),
+    inset 0 var(--p) 0 0 var(--panel-2);
+}
+
+/* --- workout: current set --- */
+main.workout {
+  padding-bottom: calc(var(--p) * 40);
+}
+.lift-row {
+  display: grid;
+  grid-template-columns: calc(var(--p) * 24) 1fr;
+  align-items: center;
+}
+.lift-row .stepper button {
+  width: calc(var(--p) * 18);
+  height: calc(var(--p) * 18);
+  font-size: 24px;
+}
+.lift-row .stepper input {
+  height: calc(var(--p) * 18);
+  font-size: 28px;
+}
+.set-chips {
+  gap: calc(var(--p) * 2);
+}
+button.chip {
+  font-size: 12px;
+  margin: var(--p);
+  padding: calc(var(--p) * 2) calc(var(--p) * 3);
+  background: var(--panel-2);
+  color: var(--muted);
+}
+button.chip.done {
+  background: var(--good-dark);
+  color: var(--text);
+}
+button.chip.current {
+  box-shadow:
+    0 calc(var(--p) * -1) 0 0 var(--xp),
+    0 var(--p) 0 0 var(--xp),
+    calc(var(--p) * -1) 0 0 0 var(--xp),
+    var(--p) 0 0 0 var(--xp);
+  color: var(--text);
+}
+button.chip.add {
+  background: transparent;
+  min-width: calc(var(--p) * 12);
+}
+
+/* --- workout: up-next drawer --- */
+.drawer {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  z-index: 20;
+  background: var(--panel);
+  box-shadow:
+    0 calc(var(--p) * -1) 0 0 var(--ink),
+    inset 0 var(--p) 0 0 var(--panel-2);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+button.drawer-head {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--p) * 4);
+  width: 100%;
+  margin: 0;
+  padding: calc(var(--p) * 5) calc(var(--p) * 5);
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+}
+button.drawer-head:active {
+  transform: none;
+  box-shadow: none;
+}
+.drawer-peek {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.drawer-body {
+  max-height: 62dvh;
+  overflow-y: auto;
+  padding: 0 calc(var(--p) * 4) calc(var(--p) * 6);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--p) * 4);
+}
+.drawer-ex {
+  padding: calc(var(--p) * 2) calc(var(--p) * 3);
+  background: #251f30;
+}
+.drawer-ex.on {
+  background: var(--panel-2);
+}
+button.drawer-name {
+  color: var(--text);
+  padding-left: 0;
+  text-align: left;
+}
